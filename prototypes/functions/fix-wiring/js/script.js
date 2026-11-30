@@ -1,6 +1,7 @@
 /**
  * Fix the wiring
  *  Jeremy Duverseay
+ *  
  *
  * A color-matching game where the player connects
  * male and female squares of the same color.
