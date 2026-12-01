@@ -35,7 +35,7 @@ function setupWiring() {
 function drawWiring() {
   push();
 
-  background("white");
+  background(230);
 
   let leftCount = 0;
   let rightCount = 0;
