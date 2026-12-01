@@ -1,0 +1,134 @@
+
+{
+  "intro": [
+    {
+      "speaker": "",
+      "text": "On a remote planet, far from civilization, a small research station is in need of maintenance.",
+      "background": "planet",
+      "character": ""
+    },
+    {
+      "speaker": "",
+      "text": "After receiving a maintenance request, you finally arrive at the station.",
+      "background": "exterior",
+      "character": ""
+    },
+    {
+      "speaker": "Supervisor",
+      "text": "Oh, you're finally here! We've been expecting you.",
+      "background": "station",
+      "character": "supervisor"
+    },
+    {
+      "speaker": "Handyman",
+      "text": "Sorry about the wait. It's not exactly easy getting out here. What seems to be the problem?",
+      "background": "station",
+      "character": "handyman"
+    },
+    {
+      "speaker": "Supervisor",
+      "text": "We've been having issues with the electrical system. Some of the wiring needs to be reconnected.",
+      "background": "station",
+      "character": "supervisor"
+    },
+    {
+      "speaker": "Handyman",
+      "text": "Alright, that shouldn't take too long. I'll take a look.",
+      "background": "maintenance",
+      "character": "handyman"
+    }
+  ],
+
+  "afterWiring": [
+    {
+      "speaker": "Handyman",
+      "text": "There we go. That should fix the electrical connections.",
+      "background": "maintenance",
+      "character": "handyman"
+    },
+    {
+      "speaker": "Supervisor",
+      "text": "Wonderful! While you're here, there's something else I could use your help with.",
+      "background": "maintenance",
+      "character": "supervisor"
+    },
+    {
+      "speaker": "Handyman",
+      "text": "Of course there is...",
+      "background": "maintenance",
+      "character": "handyman"
+    },
+    {
+      "speaker": "Supervisor",
+      "text": "Our maintenance workstation is a complete mess. Could you organize the hardware before we move on?",
+      "background": "maintenance",
+      "character": "supervisor"
+    },
+    {
+      "speaker": "Handyman",
+      "text": "How do you people ever find anything in here?",
+      "background": "maintenance",
+      "character": "handyman"
+    }
+  ],
+
+  "afterSorting": [
+    {
+      "speaker": "Handyman",
+      "text": "Much better. Now you might actually be able to find your tools.",
+      "background": "maintenance",
+      "character": "handyman"
+    },
+    {
+      "speaker": "Supervisor",
+      "text": "Thank you! There's just one last thing. Our power system needs to be recalibrated.",
+      "background": "maintenance",
+      "character": "supervisor"
+    },
+    {
+      "speaker": "Handyman",
+      "text": "One last thing, you say? I'll hold you to that.",
+      "background": "maintenance",
+      "character": "handyman"
+    },
+    {
+      "speaker": "Supervisor",
+      "text": "You'll need to calibrate all three power levels to stabilize the system.",
+      "background": "maintenance",
+      "character": "supervisor"
+    },
+    {
+      "speaker": "Handyman",
+      "text": "Alright. Let's get this station running again.",
+      "background": "maintenance",
+      "character": "handyman"
+    }
+  ],
+
+  "outro": [
+    {
+      "speaker": "Handyman",
+      "text": "And that should do it. Everything is running as it should.",
+      "background": "station",
+      "character": "handyman"
+    },
+    {
+      "speaker": "Supervisor",
+      "text": "You've been a tremendous help. I don't know what we would have done without you.",
+      "background": "station",
+      "character": "supervisor"
+    },
+    {
+      "speaker": "Handyman",
+      "text": "Just doing my job. Try not to break anything else before I leave.",
+      "background": "station",
+      "character": "handyman"
+    },
+    {
+      "speaker": "",
+      "text": "With the maintenance completed, you prepare to leave the station and head toward your next assignment.",
+      "background": "exterior",
+      "character": ""
+    }
+  ]
+}
