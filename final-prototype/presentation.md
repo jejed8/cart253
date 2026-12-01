@@ -21,7 +21,7 @@ The game is divided into three maintenance tasks, each exploring a different typ
 ### 3 tasks/minigames :
 - Wiring | Matching and connecting
 - Sorting | Dragging and categorizing
-- Power calibration | Power calibration
+- Power calibration | Time Based
 
 
 <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
