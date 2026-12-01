@@ -93,7 +93,9 @@ function drawEnding() {
 function mousePressed() {
     switch (state) {
         case "title":
-            state = "narrative";
+            //state = "narrative";
+            setupWiring();
+            state = "wiring";
             break;
 
         case "narrative":
