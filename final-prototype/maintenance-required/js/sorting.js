@@ -1,4 +1,3 @@
-
 /**
  * Sorting - Maintenance Required
  * Jeremy Duverseau
@@ -16,7 +15,7 @@ let sorting = {
   types: [
     { name: "Nails", color: "#D47C65" },
     { name: "Nuts", color: "#6D9BBD" },
-    { name: "Paper clips", color: "#C8AD5E" }
+    { name: "Paper clips", color: "#C8AD5E" },
   ],
 
   objectsPerType: 5,
@@ -24,9 +23,8 @@ let sorting = {
 
   selectedObject: null,
   sortedCount: 0,
-  completed: false
+  completed: false,
 };
-
 
 // Initialize the sorting minigame.
 function setupSorting() {
@@ -39,7 +37,6 @@ function setupSorting() {
   generateSortingObjects();
   generateSortingContainers();
 }
-
 
 // Display the sorting minigame.
 function drawSorting() {
@@ -60,13 +57,10 @@ function drawSorting() {
   pop();
 }
 
-
 // Generate the scattered objects.
 function generateSortingObjects() {
   for (let type of sorting.types) {
-
     for (let i = 0; i < sorting.objectsPerType; i++) {
-
       let object = {
         x: random(50, width - 50),
         y: random(130, height - 250),
@@ -77,14 +71,13 @@ function generateSortingObjects() {
 
         // Previous position before dragging
         previousX: 0,
-        previousY: 0
+        previousY: 0,
       };
 
       sorting.objects.push(object);
     }
   }
 }
-
 
 // Generate the three containers at the bottom.
 function generateSortingContainers() {
@@ -99,7 +92,6 @@ function generateSortingContainers() {
   let startX = (width - totalWidth) / 2;
 
   for (let i = 0; i < sorting.types.length; i++) {
-
     let container = {
       x: startX + i * (containerWidth + gap),
       y: height - containerHeight - 50,
@@ -107,13 +99,12 @@ function generateSortingContainers() {
       h: containerHeight,
       type: sorting.types[i].name,
       color: sorting.types[i].color,
-      count: 0
+      count: 0,
     };
 
     sorting.containers.push(container);
   }
 }
-
 
 // Draw the scattered objects.
 function drawSortingObjects() {
@@ -123,41 +114,27 @@ function drawSortingObjects() {
   noStroke();
 
   for (let object of sorting.objects) {
-
     // Only display unsorted objects
     // that are not currently being dragged
     if (!object.sorted && object !== sorting.selectedObject) {
-
       fill(object.color);
 
-      rect(
-        object.x,
-        object.y,
-        object.size,
-        object.size
-      );
+      rect(object.x, object.y, object.size, object.size);
     }
   }
 
   // Draw the selected object last so that
   // it appears above the other objects
   if (sorting.selectedObject !== null) {
-
     let object = sorting.selectedObject;
 
     fill(object.color);
 
-    rect(
-      object.x,
-      object.y,
-      object.size,
-      object.size
-    );
+    rect(object.x, object.y, object.size, object.size);
   }
 
   pop();
 }
-
 
 // Draw the three sorting containers.
 function drawSortingContainers() {
@@ -166,18 +143,12 @@ function drawSortingContainers() {
   rectMode(CORNER);
 
   for (let container of sorting.containers) {
-
     // Container background
     fill(200);
     stroke(container.color);
     strokeWeight(3);
 
-    rect(
-      container.x,
-      container.y,
-      container.w,
-      container.h
-    );
+    rect(container.x, container.y, container.w, container.h);
 
     // Container label
     noStroke();
@@ -188,7 +159,7 @@ function drawSortingContainers() {
     text(
       container.type,
       container.x + container.w / 2,
-      container.y + container.h / 2 - 15
+      container.y + container.h / 2 - 15,
     );
 
     // Number of sorted objects
@@ -197,38 +168,31 @@ function drawSortingContainers() {
     text(
       container.count + " / " + sorting.objectsPerType,
       container.x + container.w / 2,
-      container.y + container.h / 2 + 15
+      container.y + container.h / 2 + 15,
     );
   }
 
   pop();
 }
 
-
 // Make the selected object follow the mouse.
 function updateSortingObjects() {
-
   if (sorting.selectedObject !== null) {
-
     sorting.selectedObject.x = mouseX;
     sorting.selectedObject.y = mouseY;
   }
 }
 
-
 // Select an object when the mouse is pressed.
 function handleSortingPressed() {
-
   // Continue to the next minigame
   if (sorting.completed) {
-    setupCalibration();
-    state = "calibration";
+    setupNarrative("afterSorting", "calibration");
     return;
   }
 
   // Check objects from last to first
   for (let i = sorting.objects.length - 1; i >= 0; i--) {
-
     let object = sorting.objects[i];
 
     // Ignore objects that are already sorted
@@ -243,7 +207,6 @@ function handleSortingPressed() {
       mouseY >= object.y - object.size / 2 &&
       mouseY <= object.y + object.size / 2
     ) {
-
       // Save the original position
       object.previousX = object.x;
       object.previousY = object.y;
@@ -256,10 +219,8 @@ function handleSortingPressed() {
   }
 }
 
-
 // Check where the object was dropped.
 function handleSortingReleased() {
-
   // Do nothing if no object is selected
   if (sorting.selectedObject === null) {
     return;
@@ -269,7 +230,6 @@ function handleSortingReleased() {
 
   // Check every container
   for (let container of sorting.containers) {
-
     // Check if the mouse is inside the container
     if (
       mouseX >= container.x &&
@@ -277,10 +237,8 @@ function handleSortingReleased() {
       mouseY >= container.y &&
       mouseY <= container.y + container.h
     ) {
-
       // Check if the object matches the container
       if (object.type === container.type) {
-
         object.sorted = true;
 
         container.count++;
@@ -307,7 +265,6 @@ function handleSortingReleased() {
   }
 }
 
-
 // Draw the title, instructions and progress.
 function drawSortingInterface() {
   push();
@@ -320,23 +277,17 @@ function drawSortingInterface() {
   text("Hardware Sorting", width / 2, 40);
 
   textSize(16);
-  text(
-    "Drag each object into its corresponding container.",
-    width / 2,
-    80
-  );
+  text("Drag each object into its corresponding container.", width / 2, 80);
 
   textSize(18);
   text(
-    sorting.sortedCount + " / " +
-    sorting.objects.length + " objects sorted",
+    sorting.sortedCount + " / " + sorting.objects.length + " objects sorted",
     width / 2,
-    height - 25
+    height - 25,
   );
 
   pop();
 }
-
 
 // Display the completion screen.
 function drawSortingCompleted() {
@@ -357,11 +308,7 @@ function drawSortingCompleted() {
   text("Workstation organized!", width / 2, height / 2);
 
   textSize(18);
-  text(
-    "Click to continue",
-    width / 2,
-    height / 2 + 50
-  );
+  text("Click to continue", width / 2, height / 2 + 50);
 
   pop();
 }

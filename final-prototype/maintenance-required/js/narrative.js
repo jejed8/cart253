@@ -33,6 +33,7 @@ let narrative = {
   },
 
   backgrounds: {
+    planet: "#202C3C",
     exterior: "#354650",
     station: "#68777D",
     maintenance: "#8A8D83"

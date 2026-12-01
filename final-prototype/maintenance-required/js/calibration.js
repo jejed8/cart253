@@ -1,4 +1,3 @@
-
 /**
  * Power Calibration - Maintenance Required
  * Jeremy Duverseau
@@ -20,27 +19,26 @@ let calibration = {
     x: 0,
     y: 0,
     w: 80,
-    h: 400
+    h: 400,
   },
 
   indicator: {
     y: 0,
-    speed: 3
+    speed: 3,
   },
 
   target: {
     y: 0,
-    h: 80
+    h: 80,
   },
 
   button: {
     x: 0,
     y: 0,
     w: 200,
-    h: 50
-  }
+    h: 50,
+  },
 };
-
 
 // Initialize the calibration minigame.
 function setupCalibration() {
@@ -57,7 +55,6 @@ function setupCalibration() {
 
   setupCalibrationLevel();
 }
-
 
 // Initialize the current level.
 function setupCalibrationLevel() {
@@ -76,10 +73,9 @@ function setupCalibrationLevel() {
   // Randomly position the target inside the gauge
   calibration.target.y = random(
     calibration.gauge.y,
-    calibration.gauge.y + calibration.gauge.h - calibration.target.h
+    calibration.gauge.y + calibration.gauge.h - calibration.target.h,
   );
 }
-
 
 // Display the calibration minigame.
 function drawCalibration() {
@@ -100,7 +96,6 @@ function drawCalibration() {
 
   pop();
 }
-
 
 // Draw the gauge and its target zone.
 function drawCalibrationGauge() {
@@ -123,7 +118,6 @@ function drawCalibrationGauge() {
   pop();
 }
 
-
 // Draw the moving indicator.
 function drawCalibrationIndicator() {
   push();
@@ -134,16 +128,10 @@ function drawCalibrationIndicator() {
   stroke(255);
   strokeWeight(5);
 
-  line(
-    gauge.x - 10,
-    indicator.y,
-    gauge.x + gauge.w + 10,
-    indicator.y
-  );
+  line(gauge.x - 10, indicator.y, gauge.x + gauge.w + 10, indicator.y);
 
   pop();
 }
-
 
 //  Move the indicator up and down.
 function updateCalibrationIndicator() {
@@ -152,7 +140,6 @@ function updateCalibrationIndicator() {
 
   // Only move if the indicator has not been stopped
   if (!calibration.stopped && !calibration.completed) {
-
     indicator.y += indicator.speed;
 
     // Bounce at the bottom
@@ -168,7 +155,6 @@ function updateCalibrationIndicator() {
     }
   }
 }
-
 
 // Draw the calibration button.
 function drawCalibrationButton() {
@@ -203,15 +189,10 @@ function drawCalibrationButton() {
     }
   }
 
-  text(
-    buttonText,
-    button.x + button.w / 2,
-    button.y + button.h / 2
-  );
+  text(buttonText, button.x + button.w / 2, button.y + button.h / 2);
 
   pop();
 }
-
 
 // Check if the mouse is inside the button.
 function isCalibrationButtonHovered() {
@@ -224,7 +205,6 @@ function isCalibrationButtonHovered() {
     mouseY <= button.y + button.h
   );
 }
-
 
 /**
  * Draw the title, level and feedback.
@@ -243,26 +223,18 @@ function drawCalibrationInterface() {
   text(
     "Level " + calibration.level + " / " + calibration.maxLevel,
     width / 2,
-    80
+    80,
   );
 
   textSize(16);
 
   if (!calibration.stopped) {
     fill(80);
-    text(
-      "Stop the indicator inside the green zone.",
-      width / 2,
-      height - 35
-    );
-  }
-
-  else if (calibration.success) {
+    text("Stop the indicator inside the green zone.", width / 2, height - 35);
+  } else if (calibration.success) {
     fill(40, 160, 100);
     text("Calibration successful!", width / 2, height - 35);
-  }
-
-  else {
+  } else {
     fill(200, 60, 60);
     text("Calibration failed!", width / 2, height - 35);
   }
@@ -270,13 +242,11 @@ function drawCalibrationInterface() {
   pop();
 }
 
-
 // Handle mouse interactions.
 function handleCalibration() {
-
   // Continue to the ending after completion
   if (calibration.completed) {
-    state = "ending";
+    setupNarrative("outro", "ending");
     return;
   }
 
@@ -305,29 +275,22 @@ function handleCalibration() {
   }
 }
 
-
 // Check if the indicator is inside the target zone.
 function checkCalibration() {
   let indicator = calibration.indicator;
   let target = calibration.target;
 
-  if (
-    indicator.y >= target.y &&
-    indicator.y <= target.y + target.h
-  ) {
+  if (indicator.y >= target.y && indicator.y <= target.y + target.h) {
     calibration.success = true;
 
     // Complete the minigame after the final level
     if (calibration.level === calibration.maxLevel) {
       calibration.completed = true;
     }
-  }
-
-  else {
+  } else {
     calibration.success = false;
   }
 }
-
 
 // Display the completion screen.
 function drawCalibrationCompleted() {

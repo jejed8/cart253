@@ -159,8 +159,7 @@ function generateWiringOutlets() {
 function handleWiring() {
   // Continue to the next part of the game once completed
   if (wiring.completed) {
-    setupSorting();
-    state = "sorting";
+    setupNarrative("afterWiring", "sorting");
     return;
   }
 
