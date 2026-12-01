@@ -9,7 +9,7 @@
 
 
 //current game state
-let state = "title";
+let state = "calibration";
 
 //loads the game assets
 function preload() {
@@ -17,18 +17,15 @@ function preload() {
 }
 
 
-/**
- * Initialize the game
-*/
+// Initialize the game
 function setup() {
     createCanvas(1000, 700);
+    setupCalibration();
 
 }
 
 
-/**
- * displays the current state of the game
-*/
+// displays the current state of the game
 function draw() {
     background(0);
 
@@ -50,9 +47,10 @@ function draw() {
             drawPipes();
             break;
 
-        /*case "minigame3":
-        break;
-        */
+        case "calibration":
+            drawCalibration();
+            break;
+
         case "ending":
             drawEnding();
         break;
