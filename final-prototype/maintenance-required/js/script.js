@@ -43,8 +43,8 @@ function draw() {
             drawWiring();
             break;
 
-        case "pipes":
-            drawPipes();
+        case "sorting":
+            drawSorting();
             break;
 
         case "calibration":
@@ -104,8 +104,8 @@ function mousePressed() {
             handleWiring();
             break;
 
-        case "pipes":
-            handlePipes();
+        case "sorting":
+            handleSorting();
             break;
 
         case "calibration":
