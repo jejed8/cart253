@@ -7,6 +7,11 @@
 
 "use strict";
 
+let dialogueData;
+
+function preload() {
+  dialogueData = loadJSON("assets/data/dialogue.json");
+}
 
 //current game state
 let state = "title";
