@@ -4,6 +4,8 @@
 
 For my final project, I'm developing a game called Maintenance Required. The player takes on the role of a handyman who is sent to a space station on a remote planet to perform a series of maintenance tasks. The game combines small interactive challenges with a graphic-novel-inspired narrative that connects them into a larger experience.
 
+[View Online](https://jejed8.github.io/cart253/final-prototype/maintenance-required/)
+
 ## Genesis & inspiration
 
 The idea originated from one of my previous prototypes, Fix the Wiring, in which the player had to connect outlets of matching colors. I wanted to revisit that interaction and explore how I could give it a greater purpose by incorporating it into a larger project.
