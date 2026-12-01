@@ -9,7 +9,7 @@
 
 
 //current game state
-let state = "calibration";
+let state = "title";
 
 //loads the game assets
 function preload() {
@@ -20,7 +20,8 @@ function preload() {
 // Initialize the game
 function setup() {
     createCanvas(1000, 700);
-    setupCalibration();
+    //setupCalibration();
+    //setupSorting();
 
 }
 
@@ -105,7 +106,7 @@ function mousePressed() {
             break;
 
         case "sorting":
-            handleSorting();
+            handleSortingPressed();
             break;
 
         case "calibration":
@@ -115,5 +116,11 @@ function mousePressed() {
         case "ending":
             state = "title";
         break;
+    }
+}
+
+function mouseReleased() {
+    if (state === "sorting") {
+        handleSortingReleased();
     }
 }

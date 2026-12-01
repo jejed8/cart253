@@ -159,8 +159,8 @@ function generateWiringOutlets() {
 function handleWiring() {
   // Continue to the next part of the game once completed
   if (wiring.completed) {
-    setupPipes();
-    state = "pipes";
+    setupSorting();
+    state = "sorting";
     return;
   }
 
