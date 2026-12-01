@@ -1,24 +1,119 @@
 /**
- * Title of Project
- * Author Name
+ * Required Maintenance 
+ * Jeremy Duverseau
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * This is the main script, its purpose is to switch between the different levels of the game.
  */
 
 "use strict";
 
-/**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
-*/
-function setup() {
+
+//current game state
+let state = "title";
+
+//loads the game assets
+function preload() {
 
 }
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * Initialize the game
+*/
+function setup() {
+    createCanvas(1000, 700);
+
+}
+
+
+/**
+ * displays the current state of the game
 */
 function draw() {
+    background(0);
 
+    switch (state) {
+        
+        case "title":
+            drawTitle();
+            break;
+
+        case "narrative":
+            drawNarrative();
+            break;
+
+        case "wiring":
+            drawWiring();
+            break;
+
+        case "pipes":
+            drawPipes();
+            break;
+
+        /*case "minigame3":
+        break;
+        */
+        case "ending":
+            drawEnding();
+        break;
+    } 
+
+}
+
+//display title screen
+function drawTitle() {
+    push();
+
+    fill(255);
+    textAlign(CENTER, CENTER);
+
+    textSize(48);
+    text("Maintenance Required", width / 2, height / 2);
+
+    textSize(18);
+    text("Click to start", width / 2, height / 2 + 60);
+
+    pop();
+}
+
+//display ending screen
+function drawEnding() {
+    push();
+
+    fill(255);
+    textAlign(CENTER, CENTER);
+    textSize(48);
+    text("Maintenance Complete", width / 2, height / 2);
+
+    pop();
+}
+
+// Handles mouse interactions depending on the current state.
+
+function mousePressed() {
+    switch (state) {
+        case "title":
+            state = "narrative";
+            break;
+
+        case "narrative":
+            handleNarrative();
+            break;
+
+        case "wiring":
+            handleWiring();
+            break;
+
+        case "pipes":
+            handlePipes();
+            break;
+
+        case "minigame3":
+            handleMinigame3();
+            break;
+
+        case "ending":
+            state = "title";
+        break;
+    }
 }
