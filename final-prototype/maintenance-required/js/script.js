@@ -110,8 +110,8 @@ function mousePressed() {
             handlePipes();
             break;
 
-        case "minigame3":
-            handleMinigame3();
+        case "calibration":
+            handleCalibration();
             break;
 
         case "ending":
