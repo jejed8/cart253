@@ -6,7 +6,7 @@ For my final project, I'm developing a game called Maintenance Required. The pla
 
 ## Genesis & inspiration
 
-The idea originated from one of my previous programming exercises, Fix the Wiring, in which the player had to connect outlets of matching colors. I wanted to revisit that interaction and explore how I could give it a greater purpose by incorporating it into a larger project.
+The idea originated from one of my previous prototypes, Fix the Wiring, in which the player had to connect outlets of matching colors. I wanted to revisit that interaction and explore how I could give it a greater purpose by incorporating it into a larger project.
 
 When I was developing my original Fix the Wiring prototype, I was feeling nostalgic and had been rewatching videos of people playing Among Us. This gave me the idea to recreate one of the game's tasks as a programming exercise. The concept of my final project also shares some similarities with Among Us, particularly the idea of completing a series of maintenance tasks. However, I wanted to build upon this concept by incorporating a narrative that contextualizes each task and connects them into a cohesive single-player experience.
 
