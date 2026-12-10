@@ -13,6 +13,7 @@ let dialogueData;
 let wiringImages = {};
 let sortingImages = { objects: {}, containers: {} };
 let calibrationImages = {};
+let narrativeImages = { backgrounds: {}, characters: {} };
 let state = "title";
 
 // Load the game assets
@@ -34,6 +35,12 @@ function preload() {
   calibrationImages.gauge = loadImage("assets/images/calibration/gauge.png");
   calibrationImages.indicator = loadImage("assets/images/calibration/indicator.png");
   calibrationImages.button = loadImage("assets/images/calibration/calibrate-button.png");
+
+  // Narrative, character portraits, and title screen assets.
+  narrativeImages.backgrounds.planet = loadImage("assets/images/space.png");
+  narrativeImages.backgrounds.dialogue = loadImage("assets/images/dialogue.png");
+  narrativeImages.characters.handycat = loadImage("assets/images/characters/handycat.png");
+  narrativeImages.characters.captainCow = loadImage("assets/images/characters/captainCow.png");
 }
 
 // Initialize the game
@@ -76,12 +83,19 @@ function draw() {
 function drawTitle() {
   push();
 
+  // The planet artwork is shared with the opening narrative scene.
+  imageMode(CORNER);
+  image(narrativeImages.backgrounds.planet, 0, 0, width, height);
+
+  // A subtle overlay keeps the title readable over the illustration.
+  noStroke();
+  fill(0, 0, 0, 75);
+  rect(0, 0, width, height);
+
   fill(255);
   textAlign(CENTER, CENTER);
-
   textSize(48);
   text("Maintenance Required", width / 2, height / 2);
-
   textSize(18);
   text("Click to start", width / 2, height / 2 + 60);
 

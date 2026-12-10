@@ -1,4 +1,3 @@
-
 {
   "intro": [
     {
@@ -14,115 +13,112 @@
       "character": ""
     },
     {
-      "speaker": "Supervisor",
+      "speaker": "Captain Cow",
       "text": "Oh, you're finally here! We've been expecting you.",
       "background": "station",
-      "character": "supervisor"
+      "character": "captainCow"
     },
     {
-      "speaker": "Handyman",
+      "speaker": "Handycat",
       "text": "Sorry about the wait. It's not exactly easy getting out here. What seems to be the problem?",
       "background": "station",
-      "character": "handyman"
+      "character": "handycat"
     },
     {
-      "speaker": "Supervisor",
+      "speaker": "Captain Cow",
       "text": "We've been having issues with the electrical system. Some of the wiring needs to be reconnected.",
       "background": "station",
-      "character": "supervisor"
+      "character": "captainCow"
     },
     {
-      "speaker": "Handyman",
+      "speaker": "Handycat",
       "text": "Alright, that shouldn't take too long. I'll take a look.",
       "background": "maintenance",
-      "character": "handyman"
+      "character": "handycat"
     }
   ],
-
   "afterWiring": [
     {
-      "speaker": "Handyman",
+      "speaker": "Handycat",
       "text": "There we go. That should fix the electrical connections.",
       "background": "maintenance",
-      "character": "handyman"
+      "character": "handycat"
     },
     {
-      "speaker": "Supervisor",
+      "speaker": "Captain Cow",
       "text": "Wonderful! While you're here, there's something else I could use your help with.",
       "background": "maintenance",
-      "character": "supervisor"
+      "character": "captainCow"
     },
     {
-      "speaker": "Handyman",
+      "speaker": "Handycat",
       "text": "Of course there is...",
       "background": "maintenance",
-      "character": "handyman"
+      "character": "handycat"
     },
     {
-      "speaker": "Supervisor",
+      "speaker": "Captain Cow",
       "text": "Our maintenance workstation is a complete mess. Could you organize the hardware before we move on?",
       "background": "maintenance",
-      "character": "supervisor"
+      "character": "captainCow"
     },
     {
-      "speaker": "Handyman",
+      "speaker": "Handycat",
       "text": "How do you people ever find anything in here?",
       "background": "maintenance",
-      "character": "handyman"
+      "character": "handycat"
     }
   ],
-
   "afterSorting": [
     {
-      "speaker": "Handyman",
+      "speaker": "Handycat",
       "text": "Much better. Now you might actually be able to find your tools.",
       "background": "maintenance",
-      "character": "handyman"
+      "character": "handycat"
     },
     {
-      "speaker": "Supervisor",
+      "speaker": "Captain Cow",
       "text": "Thank you! There's just one last thing. Our power system needs to be recalibrated.",
       "background": "maintenance",
-      "character": "supervisor"
+      "character": "captainCow"
     },
     {
-      "speaker": "Handyman",
+      "speaker": "Handycat",
       "text": "One last thing, you say? I'll hold you to that.",
       "background": "maintenance",
-      "character": "handyman"
+      "character": "handycat"
     },
     {
-      "speaker": "Supervisor",
+      "speaker": "Captain Cow",
       "text": "You'll need to calibrate all three power levels to stabilize the system.",
       "background": "maintenance",
-      "character": "supervisor"
+      "character": "captainCow"
     },
     {
-      "speaker": "Handyman",
+      "speaker": "Handycat",
       "text": "Alright. Let's get this station running again.",
       "background": "maintenance",
-      "character": "handyman"
+      "character": "handycat"
     }
   ],
-
   "outro": [
     {
-      "speaker": "Handyman",
+      "speaker": "Handycat",
       "text": "And that should do it. Everything is running as it should.",
       "background": "station",
-      "character": "handyman"
+      "character": "handycat"
     },
     {
-      "speaker": "Supervisor",
+      "speaker": "Captain Cow",
       "text": "You've been a tremendous help. I don't know what we would have done without you.",
       "background": "station",
-      "character": "supervisor"
+      "character": "captainCow"
     },
     {
-      "speaker": "Handyman",
+      "speaker": "Handycat",
       "text": "Just doing my job. Try not to break anything else before I leave.",
       "background": "station",
-      "character": "handyman"
+      "character": "handycat"
     },
     {
       "speaker": "",
