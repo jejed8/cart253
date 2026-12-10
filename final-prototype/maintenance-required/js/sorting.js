@@ -140,6 +140,15 @@ function drawSortingObjects() {
   pop();
 }
 
+function drawSortingObjectImage(object) {
+  let sprite = sortingImages.objects[object.type];
+  if (!sprite) return;
+
+  // Maintain aspect ratio inside hit area.
+  let scale = object.size / Math.max(sprite.width, sprite.height);
+  image(sprite, object.x, object.y, sprite.width * scale, sprite.height * scale);
+}
+
 // Draw the three sorting containers.
 function drawSortingContainers() {
   push();
