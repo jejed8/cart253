@@ -8,11 +8,32 @@
 "use strict";
 
 let dialogueData;
+
+// Shared images for the three minigames.
+let wiringImages = {};
+let sortingImages = { objects: {}, containers: {} };
+let calibrationImages = {};
 let state = "title";
 
 // Load the game assets
 function preload() {
   dialogueData = loadJSON("js/dialogue.json");
+
+  wiringImages.background = loadImage("assets/images/wiring/wiring-background.png");
+  wiringImages.outlet = loadImage("assets/images/wiring/outlet-1.png");
+
+  sortingImages.background = loadImage("assets/images/sorting/sorting-background.png");
+  sortingImages.objects["Nails"] = loadImage("assets/images/sorting/nail-trim.png");
+  sortingImages.objects["Nuts"] = loadImage("assets/images/sorting/nut-trim.png");
+  sortingImages.objects["Paper clips"] = loadImage("assets/images/sorting/paperClip-trim.png");
+  sortingImages.containers["Nails"] = loadImage("assets/images/sorting/nails-container.png");
+  sortingImages.containers["Nuts"] = loadImage("assets/images/sorting/nuts-container.png");
+  sortingImages.containers["Paper clips"] = loadImage("assets/images/sorting/clips-container.png");
+
+  calibrationImages.background = loadImage("assets/images/calibration/calibration-background.png");
+  calibrationImages.gauge = loadImage("assets/images/calibration/gauge.png");
+  calibrationImages.indicator = loadImage("assets/images/calibration/indicator.png");
+  calibrationImages.button = loadImage("assets/images/calibration/calibrate-button.png");
 }
 
 // Initialize the game

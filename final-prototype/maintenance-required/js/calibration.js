@@ -19,7 +19,7 @@ let calibration = {
     x: 0,
     y: 0,
     w: 80,
-    h: 400,
+    h: 380,
   },
 
   indicator: {
@@ -35,8 +35,8 @@ let calibration = {
   button: {
     x: 0,
     y: 0,
-    w: 200,
-    h: 50,
+    w: 220,
+    h: 52,
   },
 };
 
@@ -47,11 +47,11 @@ function setupCalibration() {
 
   // Position the gauge
   calibration.gauge.x = width / 2 - calibration.gauge.w / 2;
-  calibration.gauge.y = height / 2 - calibration.gauge.h / 2;
+  calibration.gauge.y = height / 2 - calibration.gauge.h / 2 - 5;
 
   // Position the button below the gauge
   calibration.button.x = width / 2 - calibration.button.w / 2;
-  calibration.button.y = calibration.gauge.y + calibration.gauge.h + 30;
+  calibration.button.y = calibration.gauge.y + calibration.gauge.h + 42;
 
   setupCalibrationLevel();
 }
@@ -81,7 +81,7 @@ function setupCalibrationLevel() {
 function drawCalibration() {
   push();
 
-  background(230);
+  image(calibrationImages.background, 0, 0, width, height);
 
   updateCalibrationIndicator();
 
@@ -100,36 +100,39 @@ function drawCalibration() {
 // Draw the gauge and its target zone.
 function drawCalibrationGauge() {
   push();
-
   let gauge = calibration.gauge;
   let target = calibration.target;
 
+  // Center the gauge illustration around the same invisible gameplay track.
+  imageMode(CENTER);
+  image(
+    calibrationImages.gauge,
+    width / 2,
+    gauge.y + gauge.h / 2,
+    110,
+    gauge.h + 32
+  );
+
+  // The target remains a p5 shape, rather than another PNG.
+  // Alpha transparency allows the gauge illustration to show through.
   rectMode(CORNER);
   noStroke();
-
-  // Gauge background
-  fill(80);
-  rect(gauge.x, gauge.y, gauge.w, gauge.h);
-
-  // Target zone
-  fill(40, 180, 150);
-  rect(gauge.x, target.y, gauge.w, target.h);
-
+  fill(40, 210, 130, 105);
+  rect(gauge.x + 25, target.y, gauge.w - 50, target.h, 4);
   pop();
 }
 
-// Draw the moving indicator.
+// Draw the custom indicator at its current vertical position.
 function drawCalibrationIndicator() {
   push();
-
-  let gauge = calibration.gauge;
-  let indicator = calibration.indicator;
-
-  stroke(255);
-  strokeWeight(5);
-
-  line(gauge.x - 10, indicator.y, gauge.x + gauge.w + 10, indicator.y);
-
+  imageMode(CENTER);
+  image(
+    calibrationImages.indicator,
+    width / 2,
+    calibration.indicator.y,
+    124,
+    28
+  );
   pop();
 }
 
@@ -159,38 +162,30 @@ function updateCalibrationIndicator() {
 // Draw the calibration button.
 function drawCalibrationButton() {
   push();
-
   let button = calibration.button;
 
-  rectMode(CORNER);
-  noStroke();
+  imageMode(CORNER);
+  image(calibrationImages.button, button.x, button.y, button.w, button.h);
 
-  // Change the button color when hovered
   if (isCalibrationButtonHovered()) {
-    fill(100);
-  } else {
-    fill(60);
+    // Subtle translucent highlight; the original red button remains visible.
+    noStroke();
+    fill(255, 35);
+    rect(button.x + 4, button.y + 4, button.w - 8, button.h - 8, 12);
   }
 
-  rect(button.x, button.y, button.w, button.h, 5);
-
-  // Button label
   fill(255);
+  stroke(70, 20, 20);
+  strokeWeight(2);
   textAlign(CENTER, CENTER);
-  textSize(18);
+  textSize(17);
+  textStyle(BOLD);
 
   let buttonText = "CALIBRATE";
-
   if (calibration.stopped) {
-    if (calibration.success) {
-      buttonText = "NEXT LEVEL";
-    } else {
-      buttonText = "TRY AGAIN";
-    }
+    buttonText = calibration.success ? "NEXT LEVEL" : "TRY AGAIN";
   }
-
   text(buttonText, button.x + button.w / 2, button.y + button.h / 2);
-
   pop();
 }
 

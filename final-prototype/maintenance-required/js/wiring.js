@@ -35,7 +35,7 @@ function setupWiring() {
 function drawWiring() {
   push();
 
-  background(230);
+  image(wiringImages.background, 0, 0, width, height);
 
   let leftCount = 0;
   let rightCount = 0;
@@ -112,12 +112,28 @@ function drawWiring() {
 function drawWiringOutlet(x, y, size, color) {
   push();
 
-  colorMode(HSB);
-  fill(color, 100, 100);
-  noStroke();
-  ellipse(x, y, size);
+  // The original outlet illustration is greyscale, so RGB tint produces
+  // a colored version while retaining its light and shadow details.
+  let outletColor = colorToRgb(color);
+  imageMode(CENTER);
+  tint(outletColor[0], outletColor[1], outletColor[2]);
+  image(wiringImages.outlet, x, y, size, size);
+  noTint();
 
   pop();
+}
+
+// Convert the HSB hue used for matching into an RGB tint.
+function colorToRgb(hue) {
+  let h = ((hue % 360) + 360) % 360;
+  let c = 255;
+  let x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  if (h < 60) return [c, x, 0];
+  if (h < 120) return [x, c, 0];
+  if (h < 180) return [0, c, x];
+  if (h < 240) return [0, x, c];
+  if (h < 300) return [x, 0, c];
+  return [c, 0, x];
 }
 
 // Generate pairs of color-matching outlets
@@ -130,14 +146,14 @@ function generateWiringOutlets() {
     wiring.outlets.push({
       side: "left",
       color: hue,
-      size: 50,
+      size: 66,
       connected: false,
     });
 
     wiring.outlets.push({
       side: "right",
       color: hue,
-      size: 50,
+      size: 66,
       connected: false,
     });
   }

@@ -19,7 +19,7 @@ let sorting = {
   ],
 
   objectsPerType: 5,
-  objectSize: 30,
+  objectSize: 56,
 
   selectedObject: null,
   sortedCount: 0,
@@ -42,7 +42,7 @@ function setupSorting() {
 function drawSorting() {
   push();
 
-  background(230);
+  image(sortingImages.background, 0, 0, width, height);
 
   updateSortingObjects();
 
@@ -62,8 +62,8 @@ function generateSortingObjects() {
   for (let type of sorting.types) {
     for (let i = 0; i < sorting.objectsPerType; i++) {
       let object = {
-        x: random(50, width - 50),
-        y: random(130, height - 250),
+        x: random(70, width - 70),
+        y: random(110, height - 245),
         size: sorting.objectSize,
         type: type.name,
         color: type.color,
@@ -74,6 +74,15 @@ function generateSortingObjects() {
         previousY: 0,
       };
 
+      // Avoid stacking objects on top of each other at the start.
+      for (let attempt = 0; attempt < 80; attempt++) {
+        let overlap = sorting.objects.some((other) =>
+          dist(object.x, object.y, other.x, other.y) < object.size * 1.15
+        );
+        if (!overlap) break;
+        object.x = random(70, width - 70);
+        object.y = random(110, height - 245);
+      }
       sorting.objects.push(object);
     }
   }
@@ -81,9 +90,9 @@ function generateSortingObjects() {
 
 // Generate the three containers at the bottom.
 function generateSortingContainers() {
-  let containerWidth = 180;
-  let containerHeight = 120;
-  let gap = 30;
+  let containerWidth = 220;
+  let containerHeight = 116;
+  let gap = 22;
 
   // Calculate the total width of the row
   let totalWidth = containerWidth * 3 + gap * 2;
@@ -110,16 +119,13 @@ function generateSortingContainers() {
 function drawSortingObjects() {
   push();
 
-  rectMode(CENTER);
-  noStroke();
+  imageMode(CENTER);
 
   for (let object of sorting.objects) {
     // Only display unsorted objects
     // that are not currently being dragged
     if (!object.sorted && object !== sorting.selectedObject) {
-      fill(object.color);
-
-      rect(object.x, object.y, object.size, object.size);
+      drawSortingObjectImage(object);
     }
   }
 
@@ -128,9 +134,7 @@ function drawSortingObjects() {
   if (sorting.selectedObject !== null) {
     let object = sorting.selectedObject;
 
-    fill(object.color);
-
-    rect(object.x, object.y, object.size, object.size);
+    drawSortingObjectImage(object);
   }
 
   pop();
@@ -139,39 +143,25 @@ function drawSortingObjects() {
 // Draw the three sorting containers.
 function drawSortingContainers() {
   push();
-
-  rectMode(CORNER);
+  imageMode(CORNER);
+  textAlign(CENTER, CENTER);
 
   for (let container of sorting.containers) {
-    // Container background
-    fill(200);
-    stroke(container.color);
-    strokeWeight(3);
-
-    rect(container.x, container.y, container.w, container.h);
-
-    // Container label
-    noStroke();
-    fill(40);
-    textAlign(CENTER, CENTER);
-    textSize(18);
-
-    text(
-      container.type,
-      container.x + container.w / 2,
-      container.y + container.h / 2 - 15,
+    image(
+      sortingImages.containers[container.type],
+      container.x, container.y, container.w, container.h
     );
 
-    // Number of sorted objects
+    // Keep the counter visible even though the label is now on the artwork.
+    noStroke();
+    fill(30);
     textSize(16);
-
     text(
       container.count + " / " + sorting.objectsPerType,
       container.x + container.w / 2,
-      container.y + container.h / 2 + 15,
+      container.y + container.h + 14
     );
   }
-
   pop();
 }
 
@@ -270,7 +260,7 @@ function drawSortingInterface() {
   push();
 
   noStroke();
-  fill(40);
+  fill(30);
   textAlign(CENTER, CENTER);
 
   textSize(30);
@@ -283,7 +273,7 @@ function drawSortingInterface() {
   text(
     sorting.sortedCount + " / " + sorting.objects.length + " objects sorted",
     width / 2,
-    height - 25,
+    height - 15,
   );
 
   pop();
