@@ -140,6 +140,7 @@ function drawSortingObjects() {
   pop();
 }
 
+// Draw an object illustration at its current position.
 function drawSortingObjectImage(object) {
   let sprite = sortingImages.objects[object.type];
   if (!sprite) return;
